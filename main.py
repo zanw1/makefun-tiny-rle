@@ -1,6 +1,4 @@
-import os,re
-e=os.getenv
-i=e('MAKEFUN_INPUT_DIR','/input')
-o=e('MAKEFUN_OUTPUT_DIR','/output')
-f,=os.listdir(i)
-open(o+'/'+f[:-2]+'out','w').write(re.sub(r'. |(\d+)(.)|(.)\3+',lambda m:m[2]*int(m[1])if m[1]else m[3]and f'{len(m[0])}{m[3]}',open(i+'/'+f).read()))
+import os
+import re
+a, = os.listdir('/input')
+open('/output/'+a[:-2]+'out', 'w').writelines(str(c and len(c) + 1) + b*int(a or 1) for a, b, c in re.findall(r". |(\d*)(\D)(\2*)", open('/input/'+a).read()))
